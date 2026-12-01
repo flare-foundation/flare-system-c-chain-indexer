@@ -7,6 +7,12 @@ and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## Unreleased
+
+### Added
+
+- FSP mode collects the FCC events `FlareTeeManager.TeeInstructionsSent` and `Fdc2Hub.AttestationRequested` on Flare, as it already does on Songbird, Coston and Coston2.
+
 ## \[[v2.1.0](https://github.com/flare-foundation/flare-system-c-chain-indexer/tree/v2.1.0)\] - 2026-10-22
 
 ### Added

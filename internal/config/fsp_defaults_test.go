@@ -84,9 +84,11 @@ func TestApplyFspCollectors_MergesDefaultAndUserCollectors(t *testing.T) {
 }
 
 // The FCC contracts are per-network round logs, so they follow the chain ID and
-// networks without a deployment must not inherit another network's addresses.
+// a network must not inherit another network's addresses.
 func TestApplyFspCollectors_NetworkRoundLogs(t *testing.T) {
 	songbirdTee := "0x5C2dE0DeFC3FDBbF8e12c12bD0b1629Ed37DC767"
+	flareTee := "0xa3dd37E9ca60aE51B4DA8B5eD349D0141CF59806"
+	flareFdc2Hub := "0xD3a0AF4ACce3F816df1a45c1C6875Cb527bD8b63"
 
 	cfg := IndexerConfig{Mode: IndexerModeFsp}
 	ApplyFspCollectors(&cfg, chain.ChainIDSongbird)
@@ -96,6 +98,12 @@ func TestApplyFspCollectors_NetworkRoundLogs(t *testing.T) {
 
 	cfg = IndexerConfig{Mode: IndexerModeFsp}
 	ApplyFspCollectors(&cfg, chain.ChainIDFlare)
+	if !containsLogAddress(cfg.CollectLogs, flareTee, teeInstructionsSentTopic) {
+		t.Fatalf("flare FlareTeeManager filter missing after merge")
+	}
+	if !containsLogAddress(cfg.CollectLogs, flareFdc2Hub, fdc2AttestationRequestedTopic) {
+		t.Fatalf("flare Fdc2Hub filter missing after merge")
+	}
 	if containsLogAddress(cfg.CollectLogs, songbirdTee, teeInstructionsSentTopic) {
 		t.Fatalf("flare must not inherit songbird's FCC address")
 	}
