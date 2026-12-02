@@ -75,10 +75,14 @@ const (
 )
 
 // FCC fee events, read by reward calculation. Round logs like the FdcHub ones
-// above, but addressed explicitly because these contracts are not in the
-// ContractRegistry yet; once they are, move them to roundLogs as contract_name
-// entries and drop this map. Flare has no deployment yet, hence no entry.
+// above, but addressed explicitly because Flare's ContractRegistry does not name
+// these contracts yet; once it does, move them to roundLogs as contract_name
+// entries and drop this map.
 var networkRoundLogs = map[chain.ChainID][]LogInfo{
+	chain.ChainIDFlare: {
+		{ContractAddress: "0xa3dd37E9ca60aE51B4DA8B5eD349D0141CF59806", Topic: teeInstructionsSentTopic},      // FlareTeeManager
+		{ContractAddress: "0xD3a0AF4ACce3F816df1a45c1C6875Cb527bD8b63", Topic: fdc2AttestationRequestedTopic}, // Fdc2Hub
+	},
 	chain.ChainIDSongbird: {
 		{ContractAddress: "0x5C2dE0DeFC3FDBbF8e12c12bD0b1629Ed37DC767", Topic: teeInstructionsSentTopic},      // FlareTeeManager
 		{ContractAddress: "0x4234a8f5D255d91d56df53d0cc78c0Cc2B67ACD8", Topic: fdc2AttestationRequestedTopic}, // Fdc2Hub
